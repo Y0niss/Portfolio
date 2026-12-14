@@ -12,6 +12,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Arqen",
+    role: "UI/UX · E-commerce",
+    description: "Bilingual online store for an ancient-Egypt-inspired clothing brand.",
+    url: "https://arqen-pi.vercel.app/",
+    thumbnail: "",
+    color: "#0F2E2A",
+    year: "2026",
+    embed: true,
+  },
+  {
     title: "IT Digitalize",
     role: "UI/UX · Web",
     description: "Website for a Cairo IT company: networks, servers, CCTV and support.",
