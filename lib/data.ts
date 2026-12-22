@@ -1,91 +1,72 @@
 export type Project = {
   title: string;
-  role: string;
-  description: string;
-  url: string;
-  thumbnail: string;
-  color: string;
-  year: string;
-  /** Show a live, scaled-down preview of the site instead of the thumbnail */
-  embed?: boolean;
+  text: string;
+  links: { label: string; url: string }[];
+  /** Files in public/shots, shown when 3D isn't available */
+  shots: { src: string; alt: string }[];
 };
 
+// Order matters: each project has a matching set in lib/scene.js (numbered 1 to 5).
 export const projects: Project[] = [
   {
     title: "Arqen",
-    role: "UI/UX · E-commerce",
-    description: "Bilingual online store for an ancient-Egypt-inspired clothing brand.",
-    url: "https://arqen-pi.vercel.app/",
-    thumbnail: "",
-    color: "#0F2E2A",
-    year: "2026",
-    embed: true,
+    text: "An online store for a clothing brand built on ancient Egypt. One button turns the whole shop from English to Arabic, left to right and back.",
+    links: [{ label: "Open the store", url: "https://arqen-pi.vercel.app/" }],
+    shots: [
+      { src: "arqen", alt: "Arqen store home page, gold logo on dark teal" },
+      { src: "arqen-ar", alt: "Arqen product page in Arabic" },
+    ],
   },
   {
     title: "IT Digitalize",
-    role: "UI/UX · Web",
-    description: "Website for a Cairo IT company: networks, servers, CCTV and support.",
-    url: "https://it-digitalize.online/",
-    thumbnail: "",
-    color: "#0A0F1F",
-    year: "2026",
-    embed: true,
+    text: "Networks, servers and support for offices in Cairo and Giza. Visitors choose what they need and see an estimate before they ever call.",
+    links: [{ label: "Try the calculator", url: "https://it-digitalize.online/pricing.html" }],
+    shots: [{ src: "itd", alt: "IT Digitalize price calculator" }],
   },
   {
     title: "Awtad Al Fahd",
-    role: "UI/UX · Web",
-    description: "Corporate website for an engineering consulting firm.",
-    url: "https://awtadalfahd-ec.com",
-    thumbnail:
-      "https://res.cloudinary.com/o4uwuwtd/image/upload/v1793988583/AFEC-logo.png",
-    color: "#1B2A41",
-    year: "2026",
-    embed: true,
+    text: "An engineering consultancy serving the Gulf. The 2025 site stands behind; the 2026 redesign in front gets you to the projects sooner.",
+    links: [
+      { label: "Visit the 2026 site", url: "https://awtadalfahd-ec.com" },
+      { label: "See 2025", url: "https://y0niss.github.io/Awtad-Alfahd-Old/" },
+    ],
+    shots: [
+      { src: "awtad26", alt: "Awtad Al Fahd 2026 site" },
+      { src: "awtad25", alt: "Awtad Al Fahd 2025 site" },
+    ],
   },
   {
-    title: "Gourmet Menu",
-    role: "Mobile UI",
-    description: "A light, mobile-first digital restaurant menu.",
-    url: "https://y0niss.github.io/Gurmet/",
-    thumbnail:
-      "https://res.cloudinary.com/o4uwuwtd/image/upload/v1793986442/resturant_menu.jpg",
-    color: "#3B2418",
-    year: "2026",
-    embed: true,
+    title: "Gourmet",
+    text: "A restaurant menu made for the phone in your hand. Three taps from the welcome screen to the burgers.",
+    links: [{ label: "Open the menu", url: "https://y0niss.github.io/Gurmet/" }],
+    shots: [
+      { src: "g1", alt: "Gourmet welcome screen" },
+      { src: "g2", alt: "Choice of eat or drink" },
+      { src: "g3", alt: "Food categories" },
+    ],
   },
   {
-    title: "Digital Business Cards",
-    role: "Visual Design",
-    description: "Shareable business cards in multiple themes.",
-    url: "https://y0niss.github.io/Business-Cards/",
-    thumbnail:
-      "https://res.cloudinary.com/o4uwuwtd/image/upload/v1793987936/tie.png",
-    color: "#2A1B3D",
-    year: "2026",
-    embed: true,
-  },
-  {
-    title: "Construction Company",
-    role: "Web Design",
-    description: "Minimal, classic static website.",
-    url: "https://y0niss.github.io/Awtad-Alfahd-Old/",
-    thumbnail:
-      "https://res.cloudinary.com/o4uwuwtd/image/upload/v1794144475/white-logo.webp",
-    color: "#14302A",
-    year: "2025",
-    embed: true,
+    title: "Business Cards",
+    text: "One digital card, fifteen themes. Scroll to turn the ring, then try the rest yourself.",
+    links: [{ label: "Try all fifteen", url: "https://y0niss.github.io/Business-Cards/" }],
+    shots: [
+      { src: "c-cyberpunk", alt: "Card in the Cyberpunk theme" },
+      { src: "c-vangogh", alt: "Card in the Van Gogh theme" },
+    ],
   },
 ];
 
 export const skills = {
-  design: ["UI Design", "UX Research", "Wireframing", "Prototyping", "Figma", "Design Systems"],
-  build: ["HTML", "CSS", "JavaScript", "Next.js", "PHP", "WordPress", "Elementor"],
+  Design: "UI design, UX research, wireframes, prototypes and design systems in Figma",
+  Build: "HTML, CSS, JavaScript, Next.js, PHP, WordPress and Elementor",
 };
 
 export const links = {
   whatsapp: "https://wa.me/201123674523?text=Hi!%20I%20saw%20your%20portfolio",
-  email: "", // TODO: add your email
-  github: "https://github.com/Y0niss",
-  linkedin: "https://www.linkedin.com/in/ahmad-abdelsalam-91a7a5329/",
-  x: "https://x.com/YOUNIS_58",
+  phone: "+20 11 2367 4523",
+  social: [
+    ["GitHub", "https://github.com/Y0niss"],
+    ["LinkedIn", "https://www.linkedin.com/in/ahmad-abdelsalam-91a7a5329/"],
+    ["X", "https://x.com/YOUNIS_58"],
+  ],
 };

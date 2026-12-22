@@ -1,6 +1,6 @@
 # younis.website — Portfolio
 
-Next.js 16 (static export) + Motion + Lenis + Tailwind v4.
+Next.js 16 (static export) + three.js.
 
 ## Run
 npm install
@@ -8,7 +8,7 @@ npm run dev      # http://localhost:3000
 npm run build    # outputs static site to /out
 
 ## Edit content
-All projects, skills and links live in `lib/data.ts`.
+Projects, skills and links live in `lib/data.ts`. The 3D scene, camera and colours live in `lib/scene.js`; project screenshots in `public/shots`.
 
 ## Deploy (GitHub Pages)
 1. Push to `main`.
